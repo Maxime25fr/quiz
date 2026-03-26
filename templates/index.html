@@ -8,6 +8,7 @@
 <h1>Quiz Célébrité</h1>
 
 <form method="POST">
+
     {% for i in range(quiz|length) %}
         <p>{{ quiz[i][0] }}</p>
 
@@ -18,9 +19,11 @@
             </label><br>
         {% endfor %}
 
+        <br>
     {% endfor %}
 
     <button type="submit">Voir le résultat</button>
+
 </form>
 
 </body>
