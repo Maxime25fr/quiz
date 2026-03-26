@@ -6,21 +6,27 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="container">
-        <h1>Quiz Célébrité</h1>
-        <form method="POST">
-            {% for i, (question, choix) in enumerate(quiz) %}
-                <div class="question">
-                    <p>{{ question }}</p>
-                    {% for j, c in enumerate(choix) %}
-                        <label>
-                            <input type="radio" name="q{{i}}" value="{{ j+1 }}" required> {{ c }}
-                        </label><br>
-                    {% endfor %}
-                </div>
-            {% endfor %}
-            <button type="submit">Envoyer</button>
-        </form>
-    </div>
+
+<div class="container">
+    <h1>Quiz Célébrité</h1>
+
+    <form method="POST">
+        {% for i, (question, choix) in enumerate(quiz) %}
+            <div class="question">
+                <p>{{ question }}</p>
+
+                {% for j, c in enumerate(choix) %}
+                    <label>
+                        <input type="radio" name="q{{i}}" value="{{ j+1 }}" required>
+                        {{ c }}
+                    </label><br>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Voir le résultat</button>
+    </form>
+</div>
+
 </body>
 </html>
