@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Célébrité</title>
+</head>
+<body>
+
+<h1>Quiz Célébrité</h1>
+
+<form method="POST">
+    {% for i in range(quiz|length) %}
+        <p>{{ quiz[i][0] }}</p>
+
+        {% for j in range(quiz[i][1]|length) %}
+            <label>
+                <input type="radio" name="q{{i}}" value="{{ j+1 }}" required>
+                {{ quiz[i][1][j] }}
+            </label><br>
+        {% endfor %}
+
+    {% endfor %}
+
+    <button type="submit">Voir le résultat</button>
+</form>
+
+</body>
+</html>
