@@ -1,7 +1,8 @@
 from flask import Flask, render_template, request
 from logique import calcul_resultat
+import os
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=os.path.join(os.path.dirname(__file__), "templates"))
 
 quiz = [
     ("Tu fais quoi quand tu t’ennuies ?", ["Sport", "Réviser", "Gaming"]),
