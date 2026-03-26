@@ -4,12 +4,11 @@ import os
 
 app = Flask(__name__)
 
-# Questions et choix
 quiz = [
     ("Tu fais quoi quand tu t’ennuies ?", ["Sport", "Réviser", "Gaming"]),
     ("Ton plat préféré ?", ["Burger", "Pizza", "Lasagne", "Autre"]),
     ("Tu fais du sport ?", ["Oui", "Non"]),
-    ("T’as combien d’abonnés ?", ["50", "1000", "10000"]),
+    ("T’as combien d’abonnés sur les réseaux ?", ["0", "50", "1000", "10000"]),
     ("Sport préféré ?", ["Foot", "Tennis", "Ping-pong", "Danse", "Combat", "Autre", "Pas sport"]),
     ("Matière forte ?", ["Français", "Maths", "Histoire", "Sport", "Art", "Science", "Anglais"]),
     ("Jeu vidéo préféré ?", ["Fortnite", "Roblox", "Valorant", "Minecraft", "Aucun"]),
@@ -22,7 +21,6 @@ quiz = [
 @app.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "POST":
-        # récupérer les réponses
         reponses = []
         for i in range(len(quiz)):
             reponses.append(int(request.form.get(f"q{i}")))
@@ -37,17 +35,17 @@ def resultat():
     resultats = calcul_resultat(reponses)
     celebrites = resultats[0]
 
-    # Trouver l'image
+    # Chercher image
     image_file = None
-    images_dir = os.path.join("static", "images")
-    for f in os.listdir(images_dir):
-        if f.lower().startswith(celebrites.replace(" ", "").lower()):
-            image_file = f
-            break
+    images_dir = os.path.join(app.root_path, "static", "images")
+
+    if os.path.exists(images_dir):
+        for f in os.listdir(images_dir):
+            if f.lower().startswith(celebrites.replace(" ", "").lower()):
+                image_file = f
+                break
 
     return render_template("resultat.html", celebrites=celebrites, image_file=image_file)
-    
+
 if __name__ == "__main__":
-    app.run(debug=True)
-    if __name__ == "__main__":
     app.run(host="0.0.0.0", port=3000)
