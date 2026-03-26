@@ -26,7 +26,7 @@ def index():
             reponses.append(int(request.form.get(f"q{i}")))
         return redirect(url_for("resultat", reponses=",".join(map(str, reponses))))
     
-    return render_template("index.html", quiz=quiz)
+    return render("index.html", quiz=quiz)
 
 @app.route("/resultat")
 def resultat():
