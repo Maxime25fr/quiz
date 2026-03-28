@@ -2,29 +2,63 @@
 <html>
 <head>
     <title>Quiz Célébrité</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
 <h1>Quiz Célébrité</h1>
 
-<form method="POST">
+<!-- BARRE DE PROGRESSION -->
+<div class="progress-container">
+    <div id="progress-bar"></div>
+</div>
+
+<form method="POST" id="quizForm">
 
     {% for i in range(quiz|length) %}
-        <p>{{ quiz[i][0] }}</p>
+    <div class="question" id="q{{i}}" {% if i != 0 %}style="display:none;"{% endif %}>
+        
+        <h2>{{ quiz[i][0] }}</h2>
 
         {% for j in range(quiz[i][1]|length) %}
-            <label>
-                <input type="radio" name="q{{i}}" value="{{ j+1 }}" required>
+            <button type="button" onclick="repondre({{i}}, {{j+1}})">
                 {{ quiz[i][1][j] }}
-            </label><br>
+            </button><br><br>
         {% endfor %}
 
-        <br>
+    </div>
     {% endfor %}
 
-    <button type="submit">Voir le résultat</button>
+    <!-- inputs cachés -->
+    {% for i in range(quiz|length) %}
+        <input type="hidden" name="q{{i}}" id="input{{i}}">
+    {% endfor %}
 
 </form>
+
+<script>
+let current = 0;
+let total = {{ quiz|length }};
+
+function repondre(questionIndex, valeur) {
+    document.getElementById("input" + questionIndex).value = valeur;
+
+    document.getElementById("q" + questionIndex).style.display = "none";
+
+    current++;
+
+    // barre de progression
+    let percent = (current / total) * 100;
+    document.getElementById("progress-bar").style.width = percent + "%";
+
+    if (current < total) {
+        document.getElementById("q" + current).style.display = "block";
+    } else {
+        document.getElementById("quizForm").submit();
+    }
+}
+</script>
 
 </body>
 </html>
