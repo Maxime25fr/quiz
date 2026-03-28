@@ -66,7 +66,7 @@ def calcul_resultat(reponses):
         CristianoRonaldo += 1
         LeBronJames += 1
     elif guess5 == 2:
-        SerenaWilliams += 1
+        SerenaWilliams += 4
     elif guess5 == 3:
         Ninja += 1
         KeanuReeves += 1
