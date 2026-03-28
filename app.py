@@ -8,7 +8,7 @@ quiz = [
     ("Tu fais quoi quand tu t’ennuies ?", ["Sport", "Réviser", "Gaming"]),
     ("Ton plat préféré ?", ["Burger", "Pizza", "Lasagne", "Autre"]),
     ("Tu fais du sport ?", ["Oui", "Non"]),
-    ("T’as combien d’abonnés ?", ["50", "1000", "10000"]),
+    ("T’as combien d’abonnés sur les réseaux (environ)?", ["0", "50", "1000", "10000"]),
     ("Sport préféré ?", ["Foot", "Tennis", "Ping-pong", "Danse", "Combat", "Autre", "Pas sport"]),
     ("Matière forte ?", ["Français", "Maths", "Histoire", "Sport", "Art", "Science", "Anglais"]),
     ("Jeu vidéo préféré ?", ["Fortnite", "Roblox", "Valorant", "Minecraft", "Aucun"]),
